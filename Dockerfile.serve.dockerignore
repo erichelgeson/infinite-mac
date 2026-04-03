@@ -1,0 +1,35 @@
+# .dockerignore.serve — for Dockerfile.serve
+# Keeps the Docker context small by excluding build artifacts,
+# dependencies (reinstalled in the image), and emulator submodule
+# source (compiled WASM is in src/emulator/worker/emscripten/).
+
+node_modules
+.git
+build
+dist
+.wrangler
+.claude
+
+# Emulator submodule source code (not needed — WASM binaries are committed)
+macemu
+minivmac
+dingusppc
+previous
+pearpc
+snow
+UniversalDetector
+XADMaster
+XADMaster-build
+
+# Generated disk chunks (regenerated at startup or bind-mounted)
+Images/build
+
+# Docker disk image cache
+.cache
+
+# Misc
+*.tsbuildinfo
+.DS_Store
+.env*
+npm-debug.log*
+scripts/rclone.conf

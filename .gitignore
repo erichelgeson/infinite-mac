@@ -17,6 +17,7 @@
 .env.test.local
 .env.production.local
 npm-debug.log*
+__pycache__/
 
 # TypeScript cached build info
 *.tsbuildinfo
@@ -38,6 +39,9 @@ src/Data/Library-details.json
 
 # Cloudflare Worker wrangler CLI state
 .wrangler
+
+# Docker disk image cache
+/.cache
 
 # Claude Code
 .claude/

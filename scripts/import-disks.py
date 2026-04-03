@@ -357,7 +357,12 @@ if __name__ == "__main__":
 
     minimal_mode = len(sys.argv) >= 2 and sys.argv[1] == "minimal"
     if minimal_mode:
-        system_filter = "System"  # Just classic images
+        # Include System 1–7.5.5, Mac OS 7.6–9.2.2, but not Mac OS X, NeXT, or OPENSTEP
+        def minimal_filter(name):
+            if name.startswith("Mac OS X "):
+                return False
+            return "System" in name or "Mac OS" in name or "KanjiTalk" in name
+        system_filter = "minimal"  # Truthy sentinel so existing checks still work
 
     if not library_filter and not system_filter:
         shutil.rmtree(paths.DISK_DIR, ignore_errors=True)
@@ -368,10 +373,12 @@ if __name__ == "__main__":
         images = []
         if not library_filter:
             for disk in disks.ALL_DISKS:
-                if system_filter and system_filter not in disk.name:
-                    if minimal_mode:
-                        images.append(write_image_def(bytes(), disk.name, temp_dir))
-                    continue
+                if system_filter:
+                    include = minimal_filter(disk.name) if minimal_mode else system_filter in disk.name
+                    if not include:
+                        if minimal_mode:
+                            images.append(write_image_def(bytes(), disk.name, temp_dir))
+                        continue
                 images.append(build_system_image(disk, temp_dir))
         if not system_filter:
             infinite_hd6_image, infinite_hd_image, infinite_hdX_image = (
